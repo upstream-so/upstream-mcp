@@ -125,7 +125,7 @@ Tools use the same account ownership, validation, and rate limits as the public 
 | ---- | ------------ |
 | `list_streams` | List the streams owned by the account, newest first, paginated. |
 | `get_stream` | Get one stream by UUID: settings, status, tags, destinations. |
-| `create_stream` | Create a stream — name, platform (`youtube`, `twitch`, `kick`, `custom`, `customsrt`), stream key. |
+| `create_stream` | Create a stopped draft (platform `none`), or a YouTube stream on a channel connected in Upstream Studio. It never takes a stream key. |
 | `update_stream` | Partially update a stream; only provided fields change. |
 | `delete_stream` | Permanently delete a stream and its configuration. |
 | `start_stream` | Start broadcasting to the stream's platform. |
@@ -152,10 +152,10 @@ Each stream owns queues by type: `video`, `audio`, `audio-secondary`, `external-
 | `get_media` | Get one file, including its processing state. |
 | `update_media` | Update name and audio tags (title, artist, album, year, genre). |
 | `delete_media` | Permanently delete a file. It also disappears from any queue referencing it. |
-| `create_upload_ticket` | Mint a TUS upload ticket so the client can upload files itself. |
-| `revoke_upload_tickets` | Revoke active upload tickets for the account. |
+| `import_media` | Add files to the library from files attached in a ChatGPT chat or from public `https` links. See [Adding files](#adding-files). |
+| `get_media_import` | Check an import: `queued`, `processing`, `completed` (with `media_id`) or `failed` (with `error`). |
 
-A freshly uploaded file is *processing* until `get_media` reports `is_processing: false`. It can only be queued after that.
+A newly added file is *processing* until `get_media` reports `is_processing: false`. It can only be queued after that.
 
 ### Folders
 
@@ -173,9 +173,10 @@ A freshly uploaded file is *processing* until `get_media` reports `is_processing
 | Tool | What it does |
 | ---- | ------------ |
 | `list_destinations` | List the extra platforms a stream is restreamed to. |
-| `add_destination` | Add a destination — name, platform, stream key. |
 | `update_destination` | Partially update a destination. |
 | `remove_destination` | Remove a destination from the stream. |
+
+Add new destinations in Upstream Studio. No MCP tool asks for or returns a stream key.
 
 ### Tags and account
 
@@ -187,11 +188,18 @@ A freshly uploaded file is *processing* until `get_media` reports `is_processing
 | `delete_tag` | Delete a tag. Streams keep working; they just lose it. |
 | `get_account` | Get the authenticated account: id, name, email, plan and limits. |
 
-## Uploading files
+## Adding files
 
-MCP carries JSON, not file bytes, so `create_upload_ticket` hands the upload back to the client: it returns a TUS endpoint and a 24-hour token, and the assistant's own shell moves the bytes.
+MCP carries JSON, not file bytes, so Upstream fetches the files itself. Call `import_media` with either:
 
-Reuse one ticket per batch when practical. Minting a new ticket renews the same family without revoking in-flight uploads. Use `revoke_upload_tickets` to invalidate active tickets. Runnable examples in several languages live in [upstream-upload-examples][examples].
+- **Files attached in ChatGPT.** ChatGPT passes the files attached in the chat to the tool. Attach the file and ask to add it to your library.
+- **Public `https` links**, in any client: direct file links, or Dropbox, Google Drive and OneDrive share links. Other clients do not pass chat attachments this way, so share a public link there.
+
+Send up to 20 files and links per call. Pass `folder_id` to import into a folder you own. `import_media` returns one `import_id` per file: poll `get_media_import` until `status` is `completed`, then poll `get_media` with its `media_id` until `is_processing` is `false` before you queue the file.
+
+No tool takes or returns an upload token or signed URL, and results never repeat your links.
+
+The same flow is in the REST API: `import_media` mirrors `POST /api/v1/media/imports`, and `get_media_import` mirrors `GET /api/v1/media/imports/{id}`. Scripts that upload file bytes themselves can use the REST API's resumable TUS upload (`POST /api/v1/media/uploads`), which is not available through MCP. [upstream-upload-examples][examples] has runnable examples of that REST flow in Node, Python, Go and cURL.
 
 ## Rate limits and errors
 

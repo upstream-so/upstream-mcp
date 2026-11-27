@@ -195,9 +195,11 @@ MCP carries JSON, not file bytes, so Upstream fetches the files itself. Call `im
 - **Files attached in ChatGPT.** ChatGPT passes the files attached in the chat to the tool. Attach the file and ask to add it to your library.
 - **Public `https` links**, in any client: direct file links, or Dropbox, Google Drive and OneDrive share links. Other clients do not pass chat attachments this way, so share a public link there.
 
-Send up to 20 files and links per call. Pass `folder_id` to import into a folder you own. `import_media` returns one `import_id` per file: poll `get_media_import` until `status` is `completed`, then poll `get_media` with its `media_id` until `is_processing` is `false` before you queue the file.
+Send up to 20 files and links per call, one call at a time. Pass `folder_id` to import into a folder you own. `import_media` returns one `import_id` per file: poll `get_media_import` until `status` is `completed`, then poll `get_media` with its `media_id` until `is_processing` is `false` before you queue the file.
 
-No tool takes or returns an upload token or signed URL, and results never repeat your links.
+If a call returns `import_unconfirmed`, the files may still be queued: wait a few minutes and look for them with `list_media` before you import them again.
+
+No tool asks you for an upload token or signed URL, and none returns one. ChatGPT fills in a signed `download_url` for each attached file; Upstream fetches the file with it and never repeats it. Results never repeat your links either.
 
 The same flow is in the REST API: `import_media` mirrors `POST /api/v1/media/imports`, and `get_media_import` mirrors `GET /api/v1/media/imports/{id}`. Scripts that upload file bytes themselves can use the REST API's resumable TUS upload (`POST /api/v1/media/uploads`), which is not available through MCP. [upstream-upload-examples][examples] has runnable examples of that REST flow in Node, Python, Go and cURL.
 

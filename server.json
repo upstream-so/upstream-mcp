@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "so.upstream/upstream",
   "title": "Upstream.so",
-  "description": "Manage 24/7 live streams, media, playback queues, schedules, and multistreaming from AI assistants.",
-  "version": "1.0.2",
+  "description": "Run 24/7 live streams, import media, switch Live Studio scenes, reply to chat and update overlays.",
+  "version": "1.0.3",
   "websiteUrl": "https://upstream.so/mcp/",
   "repository": {
     "url": "https://github.com/upstream-so/upstream-mcp",

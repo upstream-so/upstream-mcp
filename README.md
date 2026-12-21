@@ -31,23 +31,21 @@ Enable approval prompts where your client supports them. Confirm the stream name
 
 ### ChatGPT
 
-1. Open [Upstream in the ChatGPT plugin directory][chatgpt-plugin] and select **Connect**.
+1. Open [Upstream.so in the ChatGPT plugin directory][chatgpt-plugin] and select **Connect**.
 2. Sign in on Upstream.so, review the consent screen and approve the connection.
 3. Start a new conversation, type `@Upstream` and ask it to list your streams.
 
-The plugin covers streams, playback queues, media, folders, destinations, tags and Live Studio. It doesn't include the watch folder, Twitch, chat and poll, overlay design, brand kit, design version or support tools yet.
+#### Full MCP server
 
-#### Every tool in ChatGPT
+The full MCP server gives ChatGPT every tool in the list below, with live chat, polls, overlay design, brand kits, watch folders and Twitch.
 
-To use the full tool list below, connect the server directly in developer mode. Developer mode depends on your account and workspace.
+1. In ChatGPT on the web, open **Plugins**, select **Add**, then **Add custom MCP server**.
+2. Name it **Upstream.so** and paste `https://studio.upstream.so/mcp` as the server URL. OAuth is already selected.
+3. Tick **I understand and want to continue** and select **Create as a plugin**.
+4. Sign in on Upstream.so when ChatGPT asks and approve the connection.
+5. Start a new conversation, type `@` and pick **Upstream.so**.
 
-1. Turn on **Developer mode** under **Settings → Security and login**.
-2. Open **Plugins**, select the plus button and name the connection **Upstream.so**.
-3. Enter `https://studio.upstream.so/mcp` and choose OAuth when prompted.
-4. Sign in on Upstream.so, review the consent screen and approve the connection.
-5. Start a new conversation and select Upstream.so from the tools menu.
-
-See [OpenAI's connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for current availability and settings.
+See [OpenAI's connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for the current screens.
 
 ### Claude
 

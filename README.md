@@ -31,13 +31,23 @@ Enable approval prompts where your client supports them. Confirm the stream name
 
 ### ChatGPT
 
-1. Enable **Developer mode** under **Settings → Security and login**, if your account and workspace allow it.
-2. Open **Plugins**, select the plus button, and name the connection **Upstream.so**.
-3. Enter `https://studio.upstream.so/mcp`. Choose OAuth authentication when prompted.
-4. Sign in on Upstream.so, review the consent screen, and approve the connection.
+1. Open [Upstream in the ChatGPT plugin directory][chatgpt-plugin] and select **Connect**.
+2. Sign in on Upstream.so, review the consent screen and approve the connection.
+3. Start a new conversation, type `@Upstream` and ask it to list your streams.
+
+The plugin covers streams, playback queues, media, folders, destinations, tags and Live Studio. It doesn't include the watch folder, Twitch, chat and poll, overlay design, brand kit, design version or support tools yet.
+
+#### Every tool in ChatGPT
+
+To use the full tool list below, connect the server directly in developer mode. Developer mode depends on your account and workspace.
+
+1. Turn on **Developer mode** under **Settings → Security and login**.
+2. Open **Plugins**, select the plus button and name the connection **Upstream.so**.
+3. Enter `https://studio.upstream.so/mcp` and choose OAuth when prompted.
+4. Sign in on Upstream.so, review the consent screen and approve the connection.
 5. Start a new conversation and select Upstream.so from the tools menu.
 
-This uses a custom MCP connection. It does not require a published ChatGPT app. See [OpenAI's connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for current availability and settings.
+See [OpenAI's connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for current availability and settings.
 
 ### Claude
 
@@ -329,6 +339,7 @@ Tools that call the [Upstream.so REST API][api] share its limit of **60 requests
 [MIT](LICENSE).
 
 [card]: https://studio.upstream.so/.well-known/mcp/server-card.json
+[chatgpt-plugin]: https://chatgpt.com/plugins/plugin_asdk_app_6b11502b8a348191ba72c6f08ace2da6
 [home]: https://upstream.so/
 [api]: https://studio.upstream.so/docs/api
 [openapi]: https://studio.upstream.so/docs/api.openapi
